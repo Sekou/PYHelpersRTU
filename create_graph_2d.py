@@ -37,7 +37,7 @@ class Obj: #небольшой объект на экране
         for o in self.next: draw_arrow2(screen, (0, 0, 255), ps, trs(o.get_pos()), 2, OBJ_SZ*SCALE/2) #соединения
 
 sz = (800, 600)
-def draw_all(screen, user_draw=None):
+def draw_all(screen, objs, user_draw=None):
     screen.fill((255, 255, 255))
     draw_grid(screen, sz[0]/SCALE,sz[1]/SCALE,STEP,STEP)
     for o in objs: o.draw(screen)
@@ -54,7 +54,7 @@ def drag_arrow(screen, timer, sel_obj, objs):
                 oo2 = [o for o in objs if dist(o.get_pos(), pw2) < OBJ_SZ and o != sel_obj]
                 if len(oo2) and not oo2[0] in sel_obj.next: sel_obj.next.append(oo2[0])
                 return
-        draw_all(screen, lambda screen: draw_arrow2(screen, (0, 0, 255), trs(pw), trs(pw2), 2, 0))
+        draw_all(screen, objs, lambda screen: draw_arrow2(screen, (0, 0, 255), trs(pw), trs(pw2), 2, 0))
 
 if __name__=="__main__":
     screen, timer, fps =  pygame.display.set_mode(sz), pygame.time.Clock(), 20
@@ -90,7 +90,7 @@ if __name__=="__main__":
             if ev.type == pygame.MOUSEMOTION:
                 if sel_obj is not None: sel_obj.set_pos(trw(ev.pos))
 
-        draw_all(screen)
+        draw_all(screen, objs)
         sim_time+=dt
 
 #template file by S. Diane, RTU MIREA, 2026
