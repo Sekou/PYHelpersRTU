@@ -306,6 +306,14 @@ def draw_arrow2(screen, color, p0, p1, w):
     p2 = [p1[0] - 10 * math.cos(angle + 0.5), p1[1] - 10 * math.sin(angle + 0.5)]
     p3 = [p1[0] - 10 * math.cos(angle - 0.5), p1[1] - 10 * math.sin(angle - 0.5)]
     for a,b in [[p0, p1], [p1, p2], [p1, p3]]: pygame.draw.line(screen, color, a, b, w)
+		
+# отрисовка стрелки по 2 точкам с отступом
+def draw_arrow2(screen, color, p0, p1, w, pad=5):
+    v=pad*np.subtract(p1,p0)/dist(p0,p1)
+    angle,p0,p1 = math.atan2(p1[1]-p0[1],p1[0]-p0[0]), p0+v, p1-v
+    p2 = [p1[0] - 10 * math.cos(angle + 0.5), p1[1] - 10 * math.sin(angle + 0.5)]
+    p3 = [p1[0] - 10 * math.cos(angle - 0.5), p1[1] - 10 * math.sin(angle - 0.5)]
+    for a,b in [[p0, p1], [p1, p2], [p1, p3]]: pygame.draw.line(screen, color, a, b, w)
         
 # отрисовка сетки
 def draw_grid(screen, szx=600, szy=400, stepx=50, stepy=50, c = (200,200,200)): #отрисовка сетки
