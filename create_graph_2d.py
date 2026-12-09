@@ -34,7 +34,7 @@ class Obj: #небольшой объект на экране
         pygame.draw.circle(screen, c, ps, self.sz/2*SCALE, 2)
         draw_text(screen, f"{self.id}", ps[0], ps[1]+OBJ_SZ//2*SCALE, 10)
         if self.selected: draw_text(screen, f"{self.get_pos()}", ps[0], ps[1]-OBJ_SZ//2*SCALE, 10)
-        for o in self.next: draw_arrow2(screen, (0, 0, 255), ps, trs(o.get_pos()), 2, OBJ_SZ) #соединения
+        for o in self.next: draw_arrow2(screen, (0, 0, 255), ps, trs(o.get_pos()), 2, OBJ_SZ*SCALE/2) #соединения
 
 sz = (800, 600)
 def draw_all(screen, user_draw=None):
