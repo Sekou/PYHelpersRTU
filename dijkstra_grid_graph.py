@@ -69,7 +69,7 @@ class Graph:
             for e in next:  # если текущ. вершина лучше соседа, то обновл. соседа
                 if e.n2.D > v.D + e.w: e.n2.D, e.n2.route = v.D + e.w, v.route + [e.n2]
                 if not e.n2 in wave: wave.append(e.n2)  # берем соседа в фронт поиска
-        return list(reversed(n2.route))
+        return list(n2.route)
 
 if __name__ == "__main__":
     sz, timer, fps = (800, 600), pygame.time.Clock(), 20
