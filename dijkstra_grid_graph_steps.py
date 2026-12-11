@@ -87,7 +87,7 @@ class Graph:
             for e in next: # если текущ. вершина лучше соседа, то обновл. соседа
                 if e.n2.D > v.D + e.w: e.n2.D, e.n2.route = v.D + e.w, v.route + [e.n2]
                 if not e.n2 in self.wave: self.wave.append(e.n2)  # берем соседа в фронт поиска
-        else: return list(reversed(n2.route))
+        else: return list(n2.route)
         return None
 
 if __name__ == "__main__":
